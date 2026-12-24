@@ -38,7 +38,7 @@ transformed_data$Y <- as.factor(transformed_data$Y)
 # Check results
 
 head(transformed_data)
-         CHROM   POS abratio 	Y
+#         CHROM   POS abratio 	Y
 # 1 NC_025586.1  7872  0.0588     alt_alt
 # 2 NC_048383.1  3043  0.2500     alt_ref
 # 3 NC_048383.1  3073  0.4286     alt_ref
@@ -235,7 +235,7 @@ test_auprc <- sapply(class_labels, function(class_name) {
 
 #  AUPRC  
 cat("AUPRC (per class):", test_auprc, "\n")
-AUPRC (per class):  0.3005513 0.4694609 0.2300914 
+# AUPRC (per class):  0.3005513 0.4694609 0.2300914 
   
 
 #############################################################################
