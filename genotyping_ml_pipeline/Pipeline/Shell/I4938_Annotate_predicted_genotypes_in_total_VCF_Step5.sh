@@ -4,8 +4,8 @@ ml bcftools/1.9
 ml htslib/1.9
 
 # Input directory
-BASE_DIR="/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/Journal_analysis/analysis/vcf_genotyping"
-VCF_DIR="/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/cjp81/mpileup_call_gvcf/results/gvcf2individual_vcf"
+BASE_DIR="/path/to/vcf_genotyping"
+VCF_DIR="/path/to/gvcf2individual_vcf"
 
 for SAMPLE_DIR in "$BASE_DIR"/*_vcf_parsing_output; do
     SAMPLE_NAME=$(basename "$SAMPLE_DIR" | sed 's/_vcf_parsing_output//')
