@@ -251,16 +251,10 @@ execution_time <- system.time({
   test_conf_matrix <- table(Predicted = test_predictions, Actual = test_data_301M$Y)
   cat("\n=== Confusion Matrix (Test Data) ===\n")
   print(test_conf_matrix)
-  #  Actual
-  # Predicted alt_alt alt_ref ref_ref
-  # alt_alt   58375      10       0
-  # alt_ref   18087  154176   18501
-  # ref_ref     589   39017 8455922
-
+  
   test_accuracy <- sum(diag(test_conf_matrix)) / sum(test_conf_matrix)
   cat("\nTest Data Accuracy:", test_accuracy, "\n")
-  # 0.9912857 
-
+  
   test_balanced_accuracy <- mean(diag(prop.table(test_conf_matrix, 1)))
   cat("Balanced Accuracy:", test_balanced_accuracy, "\n")
 
