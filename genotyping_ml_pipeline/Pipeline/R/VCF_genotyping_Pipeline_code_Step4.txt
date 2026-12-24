@@ -6,7 +6,7 @@
 library(data.table)
 
 # Directory containing VCF parsing output files
-input_dir <- "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/Journal_analysis/analysis/vcf_genotyping"
+input_dir <- "/path/to/vcf_genotyping"
 
 # Find all *_output.txt files recursively under the input directory
 file_list <- list.files(input_dir, pattern = "_output.txt$", full.names = TRUE, recursive = TRUE)
@@ -41,7 +41,7 @@ calculate_abratio_ref <- function(row){
 
 # Load the previously built xgboost model (XChiMar).
 
-final_model <- readRDS("/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/Journal_analysis/code/xgboost_final_model.rds")
+final_model <- readRDS("/path/to/xgboost_final_model.rds")
 
 for (file_path in file_list){
   # Load file
