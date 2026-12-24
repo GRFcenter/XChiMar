@@ -207,7 +207,6 @@ file_path <- "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/mach
   test_data_300M <- test_data_300M[, c("id", "abratio", "Y")]
   test_data_300M$Y <- as.factor(test_data_300M$Y)
 
-# 예측 전에 반드시 레이블 변환
 test_data_300M$Y <- factor(test_data_300M$Y,
                            levels = c("alt_ref", "ref_ref", "alt_alt"),
                            labels = c("HET", "HOM_REF", "HOM_ALT"))
