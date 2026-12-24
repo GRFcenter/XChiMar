@@ -9,7 +9,6 @@ LD_PRELOAD=/BiO/Access/home/jhcha/local/gcc-13.3.0/lib64/libstdc++.so.6 R
 # 1. Training data (Load gold standard reference file)
 ###########################################################################
 
-# Use I4938 individual (Hair sample only, no blood contamination - gold standard csv) to train the model
 
 # install.packages("caret")
 # install.packages("randomForest")
