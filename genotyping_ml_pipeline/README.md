@@ -6,6 +6,8 @@ This pipeline supports reproducible machine learning-based genotyping correction
 
 Shell scripts are in `Pipeline/Shell/` and R scripts are in `Pipeline/R/`. Set the input and output paths in each script to suit your environment. Each script can be executed independently to follow the full workflow.
 
+File paths in the analysis scripts are placeholders (`/path/to/...`); the processed training and test data are not publicly distributed. Raw sequencing data are available at NCBI SRA (PRJNA1083569).
+
 ---
 
 ## ⚙️ Step-by-Step Workflow
