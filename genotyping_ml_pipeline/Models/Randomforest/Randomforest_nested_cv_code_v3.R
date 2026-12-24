@@ -230,7 +230,7 @@ cat("AUPRC (per class):", test_auprc, "\n")
 execution_time <- system.time({
 
   # Load data
-  file_path <- "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/301M_gvcf_parsing_output/merged_chr_final_dat/combined_fin.dat.txt"
+  file_path <- "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/1722300M_gvcf_parsing_output/merged_chr_final_dat/combined_fin.dat.txt"
   test_data_301M <- as.data.frame(fread(file_path))
   colnames(test_data_301M) <- c("CHROM", "POS", "abratio", "Y")
 
