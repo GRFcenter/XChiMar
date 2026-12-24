@@ -231,24 +231,24 @@ execution_time <- system.time({
 
   # Load data
   file_path <- "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/1722300M_gvcf_parsing_output/merged_chr_final_dat/combined_fin.dat.txt"
-  test_data_301M <- as.data.frame(fread(file_path))
-  colnames(test_data_301M) <- c("CHROM", "POS", "abratio", "Y")
+  test_data_300M <- as.data.frame(fread(file_path))
+  colnames(test_data_300M) <- c("CHROM", "POS", "abratio", "Y")
 
-  test_data_301M$id <- paste(test_data_301M$CHROM, test_data_301M$POS, sep = "_")
-  test_data_301M <- test_data_301M[, c("id", "abratio", "Y")]
-  test_data_301M$Y <- as.factor(test_data_301M$Y)
-  test_data_301M[which(test_data_301M$abratio <= 0.2),"Y"] <- "alt_alt"
+  test_data_300M$id <- paste(test_data_300M$CHROM, test_data_300M$POS, sep = "_")
+  test_data_300M <- test_data_300M[, c("id", "abratio", "Y")]
+  test_data_300M$Y <- as.factor(test_data_300M$Y)
+  test_data_300M[which(test_data_300M$abratio <= 0.2),"Y"] <- "alt_alt"
 
   # Prepare for prediction
-  x_test <- as.matrix(test_data_301M[, "abratio", drop = FALSE])
-  y_test <- test_data_301M$Y
+  x_test <- as.matrix(test_data_300M[, "abratio", drop = FALSE])
+  y_test <- test_data_300M$Y
 
   # Make predictions
   test_predictions <- predict(final_model, x_test)
   test_probabilities <- predict(final_model, x_test, type = "prob")
 
   # Confusion Matrix
-  test_conf_matrix <- table(Predicted = test_predictions, Actual = test_data_301M$Y)
+  test_conf_matrix <- table(Predicted = test_predictions, Actual = test_data_300M$Y)
   cat("\n=== Confusion Matrix (Test Data) ===\n")
   print(test_conf_matrix)
   
