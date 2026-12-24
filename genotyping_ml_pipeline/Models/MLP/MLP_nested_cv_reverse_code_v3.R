@@ -207,7 +207,7 @@ library(PRROC)
 execution_time <- system.time({
 
   # Load test data
-  file_path <- "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/1722300M_gvcf_parsing_output/merged_chr_final_dat/combined_fin.TEST.dat.txt"
+  file_path <- "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/1722300M_gvcf_parsing_output/merged_chr_final_dat/combined_fin.dat.txt"
   test_data <- as.data.frame(fread(file_path))
   colnames(test_data) <- c("CHROM", "POS", "abratio", "Y")
 
@@ -215,7 +215,10 @@ execution_time <- system.time({
   test_data <- test_data[, c("id", "abratio", "Y")]
   test_data$Y <- as.factor(test_data$Y)
   test_data[which(test_data$abratio <= 0.2), "Y"] <- "alt_alt"
+  test_data$abratio <- 1- test_data$abratio
 
+  # Predict
+  
   # Predict
   test_pred_labels <- predict(final_model, test_data, type = "class")
   test_pred_prob <- predict(final_model, test_data, type = "raw")
