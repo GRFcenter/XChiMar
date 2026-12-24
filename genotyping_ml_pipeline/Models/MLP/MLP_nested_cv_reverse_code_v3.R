@@ -17,7 +17,7 @@ library(PRROC)
 library(caret)
 
 transformed_data <- read.table(
-  "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/Journal_analysis/workspace/I4938_data/final/final_input_data.txt",
+  "/path/to/final_input_data.txt",
   header = TRUE,
   sep = "\t",
   stringsAsFactors = FALSE
@@ -207,7 +207,7 @@ library(PRROC)
 execution_time <- system.time({
 
   # Load test data
-  file_path <- "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/1722300M_gvcf_parsing_output/merged_chr_final_dat/combined_fin.dat.txt"
+  file_path <- "/path/to/combined_fin.dat.txt"
   test_data <- as.data.frame(fread(file_path))
   colnames(test_data) <- c("CHROM", "POS", "abratio", "Y")
 
