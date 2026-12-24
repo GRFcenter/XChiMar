@@ -1,7 +1,7 @@
 ##############################################################################################
 ## 0. Bulid xgboost best model using 5-fold nested cross validation.      ##  2025.04.07   ##
 ##############################################################################################
- 														# screen -r xgboost
+ 											
 # Training data loading 
 
 transformed_data <- read.table(
