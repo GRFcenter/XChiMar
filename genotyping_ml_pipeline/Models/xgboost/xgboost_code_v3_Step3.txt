@@ -5,7 +5,7 @@
 # Training data loading 
 
 transformed_data <- read.table(
-  "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/Journal_analysis/workspace/I4938_data/final/final_input_data.txt", header = TRUE, sep = "\t", stringsAsFactors = FALSE)
+  "/path/to/final_input_data.txt", header = TRUE, sep = "\t", stringsAsFactors = FALSE)
 
 
 
@@ -187,9 +187,9 @@ test_auprc <- sapply(1:ncol(test_pred_prob), function(i) {
 cat("AUPRC (per class):", test_auprc, "\n")
 # AUPRC (per class) : 0.9903256 0.9646673 0.9946958 
 
-saveRDS(final_model, file = "/BiO/Access/home/jhcha/xgboost_final_model.rds")  
+saveRDS(final_model, file = "/path/to/xgboost_final_model.rds")  
  
-# saveRDS(final_model, file = "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/Journal_analysis/code/xgboost_final_model.rds")
+# saveRDS(final_model, file = "/path/to/xgboost_final_model.rds")
 
 #############################################################################
 # 4. Evaluate on external data with Test data (1722300M)
@@ -198,7 +198,7 @@ saveRDS(final_model, file = "/BiO/Access/home/jhcha/xgboost_final_model.rds")
 execution_time <- system.time({
 
  # Data loading
-file_path <- "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/1722300M_gvcf_parsing_output/merged_chr_final_dat/combined_fin.dat.txt"
+file_path <- "/path/to/combined_fin.dat.txt"
 
   test_data_300M <- as.data.frame(fread(file_path))
   colnames(test_data_300M) <- c("CHROM", "POS", "abratio", "Y")
