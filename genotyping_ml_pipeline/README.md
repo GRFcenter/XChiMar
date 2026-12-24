@@ -2,20 +2,20 @@
 
 The **XChiMar pipeline** consists of five steps to extract features from VCF files, train the XGBoost model, and apply genotype correction to gVCF-derived genotypes.
 
-This pipeline was developed for the GigaScience 2025 submission and supports reproducible machine learning-based genotyping correction in chimeric marmosets.
+This pipeline supports reproducible machine learning-based genotyping correction in chimeric marmosets.
 
-To deploy this pipeline, place all five scripts and the relevant input files in the `genotyping_ml_pipeline/` directory as shown in the structure below. Each script can be executed independently to follow the full workflow.
+Shell scripts are in `Pipeline/Shell/` and R scripts are in `Pipeline/R/`. Set the input and output paths in each script to suit your environment. Each script can be executed independently to follow the full workflow.
 
 ---
 
 ## ⚙️ Step-by-Step Workflow
 
 ### ✅ Step 1: Parse Genotype Features from gVCF
-📄 **Script**: [`process_total_Vcf_parsing_Step1.sh`](./process_total_Vcf_parsing_Step1.sh)
+📄 **Script**: [`process_total_Vcf_parsing_Step1.sh`](./Pipeline/Shell/process_total_Vcf_parsing_Step1.sh)
 
 Extracts variant features from a standard VCF file generated using `GATK` or parsed with `bcftools query`.
 
-**Output**: `{sample_file}.txt` file per sample, containing the following tab-delimited columns:
+**Output**: `{sample}_vcf_parsing_output/{sample}_output.txt` file per sample, containing the following tab-delimited columns:
 ```
 CHROM	POS	REF	ALT	QUAL	GT	DP	AD
 ```
@@ -34,12 +34,11 @@ bash process_total_Vcf_parsing_Step1.sh
 ---
 
 ### ✅ Step 2: Prepare Output Directory Structure *(Optional)*
-📄 **Script**: [`Final_directory_create_code_Step2.sh`](./Final_directory_create_code_Step2.sh)
+📄 **Script**: [`Final_directory_create_code_Step2.sh`](./Pipeline/Shell/Final_directory_create_code_Step2.sh)
 
-Creates directory paths to organize future outputs:
-- Corrected VCFs
-- Performance metrics
-- Logs and model outputs
+Creates a `final/` directory in each `{sample}_vcf_parsing_output/` directory to store:
+- Predicted genotypes and performance metrics (Step 4)
+- Corrected VCFs (Step 5)
 
 🛠️ **Command:**
 ```bash
@@ -49,44 +48,37 @@ bash Final_directory_create_code_Step2.sh
 ---
 
 ### ✅ Step 3: Train XGBoost Model with Nested CV
-📄 **Script**: [`Xgboost_nested_cv_code_Step3.R`](./Xgboost_nested_cv_code_Step3.R)
+📄 **Script**: [`Xgboost_AB_alt_nested_cv_code_Step3.txt`](./Pipeline/R/Xgboost_AB_alt_nested_cv_code_Step3.txt)
 
-- Uses parsed `.txt` file from I4938 (hair follicle sample)
+- Uses training data from I4938 (hair follicle sample) with AB_alt as the feature
 - Performs 5-fold nested cross-validation
 - Evaluates on both internal and independent test data (e.g., 1722300M)
 
 🛠️ **Command:**
 ```bash
-Rscript Xgboost_nested_cv_code_Step3.R
-```
-
-📦 **Inside the script (example):**
-```r
-library(xgboost)
-data <- read.table("I4938_parsed.txt", header=TRUE)
-model <- xgboost(data = as.matrix(data[, -1]), label = data[,1], nrounds = 100)
+Rscript Xgboost_AB_alt_nested_cv_code_Step3.txt
 ```
 
 ---
 
 ### ✅ Step 4: Predict Genotypes with Trained Model
-📄 **Script**: [`VCF_genotyping_Pipeline_code_Step4.R`](./VCF_genotyping_Pipeline_code_Step4.R)
+📄 **Script**: [`VCF_genotyping_Pipeline_code_Step4.txt`](./Pipeline/R/VCF_genotyping_Pipeline_code_Step4.txt)
 
 - Calculates allele balance (AB) ratios: `ALT / (REF + ALT)`
 - Applies the trained model from Step 3
-- Outputs results in:
+- Outputs results in `final/`:
   - `annotation.txt`: Predicted genotypes
   - `metrics.txt`: Performance metrics (precision, recall, F1-score, etc.)
 
 🛠️ **Command:**
 ```bash
-Rscript VCF_genotyping_Pipeline_code_Step4.R
+Rscript VCF_genotyping_Pipeline_code_Step4.txt
 ```
 
 ---
 
 ### ✅ Step 5: Annotate and Finalize Corrected VCF
-📄 **Script**: [`I4938_Annotate_predicted_genotypes_in_total_VCF_Step5.sh`](./I4938_Annotate_predicted_genotypes_in_total_VCF_Step5.sh)
+📄 **Script**: [`I4938_Annotate_predicted_genotypes_in_total_VCF_Step5.sh`](./Pipeline/Shell/I4938_Annotate_predicted_genotypes_in_total_VCF_Step5.sh)
 
 - Updates `GT` field in original gVCF using `annotation.txt`
 - Cleans GT formatting by removing colons
@@ -101,18 +93,28 @@ bash I4938_Annotate_predicted_genotypes_in_total_VCF_Step5.sh
 
 ## 📁 File Structure
 
-To replicate this pipeline, arrange your directory as follows:
-
 ```plaintext
 genotyping_ml_pipeline/
-├── process_total_Vcf_parsing_Step1.sh
-├── Final_directory_create_code_Step2.sh
-├── Xgboost_nested_cv_code_Step3.R
-├── VCF_genotyping_Pipeline_code_Step4.R
-├── I4938_Annotate_predicted_genotypes_in_total_VCF_Step5.sh
-├── I4938_parsed.txt
-├── annotation.txt
-├── metrics.txt
+├── Pipeline/
+│   ├── Shell/
+│   │   ├── process_total_Vcf_parsing_Step1.sh
+│   │   ├── Final_directory_create_code_Step2.sh
+│   │   └── I4938_Annotate_predicted_genotypes_in_total_VCF_Step5.sh
+│   └── R/
+│       ├── Xgboost_AB_alt_nested_cv_code_Step3.txt
+│       └── VCF_genotyping_Pipeline_code_Step4.txt
+├── Models/
+│   ├── Logistic_regression/
+│   ├── Randomforest/
+│   ├── xgboost/
+│   ├── Light_GBM/
+│   ├── MLP/
+│   └── final_model/
+├── XChimar_source_code/
+│   └── code/
+│       ├── run_XChiMar.sh
+│       ├── config.yaml
+│       └── xgboost_final_model.rds
 └── README.md
 ```
 
@@ -120,7 +122,7 @@ genotyping_ml_pipeline/
 
 ## 🔒 License
 
-This project is licensed under the [MIT License](LICENSE) with a patent notice. See the LICENSE file for details.
+This project is licensed under the [MIT License](../LICENSE) with a patent notice. See the LICENSE file for details.
 For commercial use or questions regarding the pending patent, please contact [grf@pgi.re.kr](mailto:grf@pgi.re.kr).
 
 
