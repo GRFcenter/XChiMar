@@ -70,7 +70,7 @@ For commercial use or questions regarding the pending patent, please contact [gr
 
     
 ## Contact
-pgi@grf.re.kr
+grf@pgi.re.kr
 
 ## Version
 XChiMar ver. 1
