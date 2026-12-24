@@ -2,7 +2,7 @@
 #!/bin/bash
 
 # Input directory
-BASE_DIR="/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/Journal_analysis/analysis/vcf_genotyping"
+BASE_DIR="/path/to/vcf_genotyping"
 
 for dir in "$BASE_DIR"/*_vcf_parsing_output; do
   # Directory identify
