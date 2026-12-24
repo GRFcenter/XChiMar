@@ -8,7 +8,6 @@ R # R ver. 4.3.3  - execution
 # 1.  Training data (Load gold standard reference file)
 ###########################################################################
   
-# Use I4938 individual (hair sample, not mixed with blood → chimerism-free) to train gold standard model
 
 #  Load required libraries
 library(nnet)
