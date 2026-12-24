@@ -239,7 +239,7 @@ test_auprc <- sapply(class_labels, function(class_name) {
 
 #  AUPRC  
 cat("AUPRC (per class):", test_auprc, "\n")
-AUPRC (per class):  0.3003642 0.4694576 0.2301917
+# AUPRC (per class):  0.3003642 0.4694576 0.2301917
   
 
 #############################################################################
