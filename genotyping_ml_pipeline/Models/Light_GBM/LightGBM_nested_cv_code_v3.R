@@ -8,7 +8,6 @@ R # R ver. 4.3.3 - execution
 # 1. Training Data (Load Reference Gold Standard File)
 ###########################################################################
 
-# I4938 individual (Hair sample only, no blood contamination, chimerism-free) used to train gold standard model
 
 # Load required libraries
 # install.packages("lightgbm", repos = "https://cran.r-project.org")
