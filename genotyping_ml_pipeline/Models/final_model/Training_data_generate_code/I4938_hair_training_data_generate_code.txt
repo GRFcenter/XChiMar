@@ -4,7 +4,7 @@
 library(data.table)
 
 # File path setting 
-file_path <- "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jekim/chimerism/4938-1/I4938_GoldStandard_mod.csv"
+file_path <- "/path/to/I4938_GoldStandard_mod.csv"
 
 # CSV file loading
 gold_standard_data <- fread(file_path, header = TRUE, sep = ",")
@@ -54,7 +54,7 @@ bed_bedformat <- bed_data[, c("CHROM", "start", "end")]
 
 # Saving BED file
 write.table(bed_bedformat,
-            file = "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jekim/chimerism/4938-1/loci_list.bed",
+            file = "/path/to/loci_list.bed",
             sep = "\t", row.names = FALSE, col.names = FALSE, quote = FALSE)
 
 cat(" BED file saved successfully.\n")
@@ -65,9 +65,9 @@ cat(" BED file saved successfully.\n")
 ## Linux ## 
 ############
 
-samtools mpileup -f /Node4/Research/Project1/PGI-Marmoset-2022-12/Resource/GCA_009663435.2/GCF_009663435.1_Callithrix_jacchus_cj1700_1.1_genomic.fna \
-  -l /Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/loci_list.bed \
-  /Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jekim/chimerism/4938-1/I4938.sort.dedup.bam \
+samtools mpileup -f /path/to/GCF_009663435.1_Callithrix_jacchus_cj1700_1.1_genomic.fna \
+  -l /path/to/loci_list.bed \
+  /path/to/I4938.sort.dedup.bam \
   | awk '{
       ref = $3;
       n = split($5, b, "");
@@ -87,7 +87,7 @@ samtools mpileup -f /Node4/Research/Project1/PGI-Marmoset-2022-12/Resource/GCA_0
 library(data.table)
 
 # 1. Loading
-depth_data <- fread("/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/loci_depth_summary.txt", header = FALSE, sep = " ")
+depth_data <- fread("/path/to/loci_depth_summary.txt", header = FALSE, sep = " ")
 depth_data <-  as.data.frame(depth_data)
 
 colnames(depth_data) <- c("CHROM", "POS", "REF", "A", "C", "G", "T")
@@ -154,7 +154,7 @@ head(transformed_data)
 # 6 NC_048383.1 3134 0.77777778     HET
 
 write.table(transformed_data, 
-            "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/Journal_analysis/workspace/I4938_data/final/final_input_data.txt", 
+            "/path/to/final_input_data.txt", 
             sep = "\t", 
             row.names = FALSE, 
             col.names = TRUE, 
@@ -170,9 +170,9 @@ library(ggplot2)
 # Reloading final training input data
 
 transformed_data <- read.table(
-  "/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/Journal_analysis/workspace/I4938_data/final/final_input_data.txt", header = TRUE, sep = "\t", stringsAsFactors = FALSE)
+  "/path/to/final_input_data.txt", header = TRUE, sep = "\t", stringsAsFactors = FALSE)
 
-pdf("/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/abratio_violin_plot.pdf", width = 7, height = 5)
+pdf("/path/to/abratio_violin_plot.pdf", width = 7, height = 5)
 
 ggplot(transformed_data, aes(x = Y, y = abratio, fill = Y)) +
   geom_violin(trim = TRUE, scale = "width", adjust = 2) +
