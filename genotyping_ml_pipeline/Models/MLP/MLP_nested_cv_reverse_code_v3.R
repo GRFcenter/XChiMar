@@ -215,10 +215,11 @@ execution_time <- system.time({
   test_data <- test_data[, c("id", "abratio", "Y")]
   test_data$Y <- as.factor(test_data$Y)
   test_data[which(test_data$abratio <= 0.2), "Y"] <- "alt_alt"
+  test_data[which(test_data$abratio > 0.2 & test_data$abratio < 0.8), "Y"] <- "alt_ref"
+  test_data[which(test_data$abratio >= 0.8), "Y"] <- "ref_ref"
+
   test_data$abratio <- 1- test_data$abratio
 
-  # Predict
-  
   # Predict
   test_pred_labels <- predict(final_model, test_data, type = "class")
   test_pred_prob <- predict(final_model, test_data, type = "raw")
@@ -274,24 +275,6 @@ execution_time <- system.time({
 
 })
 
-
-# === Confusion Matrix (Test Data) ===
-#          Actual
-# Predicted  alt_alt  alt_ref  ref_ref
-#   alt_alt    70031        0        0
-#   alt_ref    11955   295481    31801
-#   ref_ref      742    61116 10481953
-
-# Test Data Accuracy: 0.9903576
-# Balanced Accuracy: 0.9550499
-
-# Precision (per class): 1 0.8710164 0.9941332
-# Recall (per class): 0.8465211 0.8286133 0.9969753
-# F1-score (per class): 0.9168821 0.8492859 0.9955522
-# Error Rate: 0.009642403
-# Multiclass AUC: 0.9854124
-# AUPRC (per class): 0.9623818 0.8935943 0.9998566
- 
 
 cat("\n[Total Execution Time (seconds)]\n")
 print(execution_time)
