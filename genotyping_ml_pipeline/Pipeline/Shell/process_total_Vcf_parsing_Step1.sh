@@ -1,6 +1,6 @@
 # input and output directories
-INPUT_DIR="/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/cjp81/mpileup_call_gvcf/results/gvcf2individual_vcf"
-OUTPUT_BASE_DIR="/Node4/Research/Project1/PGI-Marmoset-2022-12/Workspace/jhcha/machine_learning_marmoset/Journal_analysis/analysis/vcf_genotyping"
+INPUT_DIR="/path/to/gvcf2individual_vcf"
+OUTPUT_BASE_DIR="/path/to/vcf_genotyping"
 
 # Create output base directory if it doesn't exist
 mkdir -p "$OUTPUT_BASE_DIR"
