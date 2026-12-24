@@ -13,7 +13,7 @@ In chimeric marmosets, especially in non-blood tissues, standard variant callers
 - **Optimized for chimeric organisms** : Corrects systematic genotyping biases arising from twin-derived DNA contamination.
 - **Machine learning powered** : Trained with high-confidence genotype labels using XGBoost.
 - **Input-agnostic** : Works with standard VCF files derived from tools like ‘GATK’ or `bcftools mpileup`.
-- **Interpretable predictions ** : Provides insights into false positives and false negatives caused by heterozygous overcalls.
+- **Interpretable predictions** : Provides insights into false positives and false negatives caused by heterozygous overcalls.
 - Validated across 56 chimeric common marmosets and applied to public datasets across _Callithrix jacchus_, _C. geoffroyi_, and _C. kuhlii_. 
 
 
@@ -34,50 +34,35 @@ This pipeline requires a Unix-like environment with the following dependencies:
 #### R packages
 Install the required packages in R:
 ```r
-install.packages(c("data.table", "xgboost", "caret", "pROC", "PRROC"))
+install.packages(c("data.table", "xgboost", "caret", "pROC", "PRROC", "randomForest", "ranger", "e1071", "lightgbm", "nnet"))
 ```
-  
+
 ## Usage
 
 XChiMar can be executed with a single shell command using the provided `run_XChiMar.sh` script.  
 This script performs genotype correction using a pre-trained XGBoost model (`xgboost_final_model.rds`).
 
 ```bash
-bash run_XChiMar.sh config.yml
-
+cd genotyping_ml_pipeline/XChimar_source_code/code
+bash run_XChiMar.sh config.yaml
 ```
 
-  
-
-
-```markdown
-## Example
-Example data and scripts are available at: [https://github.com/GRFcenter/XChiMar/](https://github.com/GRFcenter/XChiMar/)
-
-Using the provided input file (`example_data/input_data/1612151M.vcf.gz`),  
-you can evaluate genotype prediction performance with the XChiMar model  
-and generate an updated VCF file containing the corrected genotypes.
-
-```
-### Example `config.yml`
+ 
+### Example `config.yaml`
 
 Below is an example configuration file for running the XChiMar pipeline. Modify the paths according to your environment:
 
 ```yaml
-# config.yml
+# 1. Input directory containing VCF files
+input_dir: "/your/path/to/input/vcf_dir"
 
-# Input VCF file parsed for XChiMar (generated using Step1 script or provided in example_data)
-input_dir: "./example_data/input_data"
+# 2. Output directory to save results (subfolders for each sample are automatically created)
+output_dir: "/your/path/to/output/results"
 
-# Output directory for corrected VCF and performance metrics
-output_dir: "./example_data/output_data"
-
-# Path to pre-trained XChiMar model (XGBoost .rds file)
-model_path: "./model/xgboost_final_model.rds"
-
-
-- The actual XChiMar can be easily run as follows: bash run_XChiMar.sh config.yml
+# 3. Trained XGBoost model RDS file path
+model_path: "./xgboost_final_model.rds"
 ```
+
   
 ## LICENSE
 This project is licensed under the [MIT License](LICENSE) with a patent notice. See the LICENSE file for details.
