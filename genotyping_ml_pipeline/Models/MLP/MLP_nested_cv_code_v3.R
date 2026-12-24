@@ -101,9 +101,9 @@ print(test_conf_matrix)
 # === Confusion Matrix (Test Data) ===
 # Actual
 # Predicted alt_alt alt_ref ref_ref
-  alt_alt    327670    2211     117
-  alt_ref    2809  488293   12785
-  ref_ref     263   14100  239394
+#  alt_alt    327670    2211     117
+#  alt_ref    2809  488293   12785
+#  ref_ref     263   14100  239394
 
 
 
