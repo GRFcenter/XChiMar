@@ -282,21 +282,21 @@ execution_time
 #   user  system elapsed 
 # 385.851  13.322 110.819 
 
-=== Confusion Matrix (Test Data) ===
-         Actual
-Predicted      HET  HOM_REF  HOM_ALT
-  HET       324818    34718     5316
-  HOM_REF        0 10520054        0
-  HOM_ALT        0        0    68173
+# === Confusion Matrix (Test Data) ===
+#         Actual
+# Predicted      HET  HOM_REF  HOM_ALT
+#  HET       324818    34718     5316
+#  HOM_REF        0 10520054        0
+#  HOM_ALT        0        0    68173
 
-Test Data Accuracy: 0.996345
-Balanced Accuracy: 0.9634244
+# Test Data Accuracy: 0.996345
+# Balanced Accuracy: 0.9634244
 
-Precision (per class): 0.8902733 1 1
-Recall (per class): 1 0.9967107 0.9276626
-F1-score (per class): 0.9419519 0.9983526 0.9624741
-Error Rate: 0.003655045
-Multiclass AUC: 0.9993652
-AUPRC (per class): 0.9985395 0.9999994 0.9999654
+# Precision (per class): 0.8902733 1 1
+# Recall (per class): 1 0.9967107 0.9276626
+# F1-score (per class): 0.9419519 0.9983526 0.9624741
+# Error Rate: 0.003655045
+# Multiclass AUC: 0.9993652
+# AUPRC (per class): 0.9985395 0.9999994 0.9999654
 
  
