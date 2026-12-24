@@ -7,7 +7,6 @@ R # R ver. 4.3.3 - Execution
 # 1. Training data (Load gold standard reference file)
 ###########################################################################
 
-# Use I4938 individual (Hair sample only, no blood contamination - gold standard csv) to train the model
 
 # install.packages("caret")
 # install.packages("randomForest")
