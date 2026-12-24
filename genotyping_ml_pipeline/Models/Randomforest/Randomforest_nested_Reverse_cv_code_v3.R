@@ -3,7 +3,6 @@
 ###################################################################################
 R # R ver. 4.3.3 - Execution 				
 						
-LD_PRELOAD=/BiO/Access/home/jhcha/local/gcc-13.3.0/lib64/libstdc++.so.6 R
 
 ###########################################################################
 # 1. Training data (Load gold standard reference file)
