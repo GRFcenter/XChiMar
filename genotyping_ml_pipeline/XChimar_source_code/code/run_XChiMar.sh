@@ -89,7 +89,7 @@ echo "Running R script for genotyping prediction..."
 export R_OUTPUT_BASE_DIR="$OUTPUT_BASE_DIR"
 export R_MODEL_PATH="$MODEL_PATH"
 
-LD_PRELOAD=/BiO/Access/home/jhcha/local/gcc-13.3.0/lib64/libstdc++.so.6 Rscript - "$R_OUTPUT_BASE_DIR" "$R_MODEL_PATH" <<'EOF'
+Rscript - "$R_OUTPUT_BASE_DIR" "$R_MODEL_PATH" <<'EOF'
 
 # Load necessary libraries
 library(data.table)
