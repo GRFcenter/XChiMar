@@ -65,7 +65,7 @@ cat(" BED file saved successfully.\n")
 ## Linux ## 
 ############
 
-samtools mpileup -f /path/to/GCF_009663435.1_Callithrix_jacchus_cj1700_1.1_genomic.fna \
+samtools mpileup -q 30 -Q 30 -f /path/to/GCF_009663435.1_Callithrix_jacchus_cj1700_1.1_genomic.fna \
   -l /path/to/loci_list.bed \
   /path/to/I4938.sort.dedup.bam \
   | awk '{
@@ -103,7 +103,7 @@ depth_data$ref_depth <- ifelse(toupper(depth_data$REF) == "A", depth_data$A,
 
 # 4. abratio calculate 
 depth_data$abratio <- ifelse(depth_data$total_depth > 0, depth_data$ref_depth / depth_data$total_depth, NA)
-depth_data <- depth_data[depth_data$total_depth > 7,]
+depth_data <- depth_data[depth_data$total_depth >= 7,]
 
 dim(depth_data)
 # [1] 5453331      10
