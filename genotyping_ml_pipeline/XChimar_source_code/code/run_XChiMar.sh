@@ -94,6 +94,7 @@ Rscript - "$R_OUTPUT_BASE_DIR" "$R_MODEL_PATH" <<'EOF'
 # Load necessary libraries
 library(data.table)
 library(xgboost)
+library(caret)
  
 # get command line args (args[1]: input_dir, args[2]: model_path)
 args <- commandArgs(trailingOnly = TRUE)
@@ -119,8 +120,8 @@ final_model <- readRDS(model_path)
 calculate_abratio_ref <- function(row) {
   ad_values <- as.numeric(unlist(strsplit(row["AD"], ",")))
   ref <- ifelse(length(ad_values) > 0, ad_values[1], 0)
-  dp <- as.numeric(row["DP"])
-  if (dp > 0) {
+  dp <- suppressWarnings(as.numeric(row["DP"]))
+  if (!is.na(dp) && dp > 0) {
     return(ref / dp)
   } else {
     return(NA)
@@ -141,7 +142,7 @@ for (file_path in file_list){
   data$"abratio" <- 1 - apply(data, 1, calculate_abratio_ref)
 
   # Remove GT values equal to 1/2
-  sub_data <- data[!data$GT == "1/2", ]
+  sub_data <- data[!(data$GT %in% c("1/2", "1|2")) & !is.na(data$abratio), ]
 
   # Set Y value
   sub_data$Y <- NA
@@ -201,6 +202,7 @@ for (file_path in file_list){
   data$predicted_Y <- as.character(data$predicted_Y)
   data[which(data$"predicted_Y"=="alt_alt"), "predicted_Y"] <- "1/1"
   data[which(data$"predicted_Y"=="alt_ref"), "predicted_Y"] <- "0/1"
+  data[which(data$"predicted_Y"=="ref_ref"), "predicted_Y"] <- "0/0"
   data[which(data$"predicted_Y"=="alt1_alt2"), "predicted_Y"] <- "1/2"
   data$predicted_Y <- as.factor(data$predicted_Y) 
 
@@ -273,24 +275,9 @@ for SAMPLE_DIR in "$BASE_DIR"/*_vcf_parsing_output; do
         continue
     fi
 
-    bcftools query -f '%CHROM\t%POS\t%REF\t%ALT\t%QUAL\t%FILTER\t[%GT]\n' "$VCF_FILE" > "$GT_ORIGINAL_TSV"
-
-    # GT update (merge with awk)
-    GT_UPDATED_TSV="$FINAL_DIR/${SAMPLE_NAME}_GT_updated.tsv"
-    awk 'NR==FNR{a[$1,$2]=$3; next} ($1,$2) in a {$10=a[$1,$2]":"$11} 1' "$ANNOTATION_FILE" "$GT_ORIGINAL_TSV" > "$GT_UPDATED_TSV"
-
-    # Remove colons (:) and clean up tabs
-    awk 'BEGIN { OFS = "\t" }
-    {
-        if ($NF ~ /:$/) {
-            sub(/:$/, "", $NF)
-        }
-        print
-    }' "$GT_UPDATED_TSV" > "${GT_UPDATED_TSV}.tmp" && mv "${GT_UPDATED_TSV}.tmp" "$GT_UPDATED_TSV"
-
-    # (Optional) Reflect in VCF
     VCF_UPDATED="$FINAL_DIR/${SAMPLE_NAME}_GT_updated.vcf.gz"
-    bcftools reheader -s "$GT_UPDATED_TSV" "$VCF_FILE" -o "$VCF_UPDATED"
+    zcat "$VCF_FILE" | awk -F'\t' -v OFS='\t' 'NR==FNR { if ($3 != "NA" && $3 != "") g[$1 FS $2] = $3; next } /^#/ { print; next } { k = $1 FS $2; if ((k in g) && $9 ~ /^GT(:|$)/) sub(/^[^:]*/, g[k], $10); print }' "$ANNOTATION_FILE" - | bgzip -c > "$VCF_UPDATED"
+    tabix -p vcf "$VCF_UPDATED"
 
     echo "Completed: $SAMPLE_NAME"
 done
