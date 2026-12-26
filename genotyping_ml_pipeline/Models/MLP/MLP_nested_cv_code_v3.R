@@ -213,7 +213,9 @@ execution_time <- system.time({
   test_data <- test_data[, c("id", "abratio", "Y")]
   test_data$Y <- as.factor(test_data$Y)
   test_data[which(test_data$abratio <= 0.2), "Y"] <- "alt_alt"
-
+  test_data[which(test_data$abratio > 0.2 & test_data$abratio < 0.8), "Y"] <- "alt_ref"
+  test_data[which(test_data$abratio >= 0.8), "Y"] <- "ref_ref"
+  
   # Predict
   test_pred_labels <- predict(final_model, test_data, type = "class")
   test_pred_prob <- predict(final_model, test_data, type = "raw")
