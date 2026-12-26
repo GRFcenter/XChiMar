@@ -4,6 +4,7 @@
 
 #  Load necessary libraries
 library(data.table)
+library(caret)
 
 # Directory containing VCF parsing output files
 input_dir <- "/path/to/vcf_genotyping"
