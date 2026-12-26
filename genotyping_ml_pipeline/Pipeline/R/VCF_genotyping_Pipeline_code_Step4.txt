@@ -25,10 +25,10 @@ calculate_abratio_ref <- function(row){
   ref <- ifelse(length(ad_values) > 0, ad_values[1], 0)
   
   #  DP (depth) value
-  dp <- as.numeric(row["DP"])
+  dp <- suppressWarnings(as.numeric(row["DP"]))
   
   # Calculate Abratio
-  if (dp > 0) {
+  if (!is.na(dp) && dp > 0) {
     return(ref / dp)
   } else {
     return(NA) # Return NA if DP is 0
@@ -55,7 +55,7 @@ for (file_path in file_list){
   data$"abratio" <- 1 - apply(data, 1, calculate_abratio_ref)
 
   # Remove GT values equal to 1/2
-  sub_data <- data[!data$GT == "1/2", ]
+  sub_data <- data[!(data$GT %in% c("1/2", "1|2")) & !is.na(data$abratio), ]
 
 
   # Set Y value
@@ -127,6 +127,7 @@ for (file_path in file_list){
 	data$predicted_Y <- as.character(data$predicted_Y)
 	data[which(data$"predicted_Y"=="alt_alt"), "predicted_Y"] <- "1/1"
 	data[which(data$"predicted_Y"=="alt_ref"), "predicted_Y"] <- "0/1"
+	data[which(data$"predicted_Y"=="ref_ref"), "predicted_Y"] <- "0/0"
 	data[which(data$"predicted_Y"=="alt1_alt2"), "predicted_Y"] <- "1/2"
 	data$predicted_Y <- as.factor(data$predicted_Y) 
 
