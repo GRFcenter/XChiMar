@@ -238,6 +238,8 @@ execution_time <- system.time({
   test_data_300M <- test_data_300M[, c("id", "abratio", "Y")]
   test_data_300M$Y <- as.factor(test_data_300M$Y)
   test_data_300M[which(test_data_300M$abratio <= 0.2),"Y"] <- "alt_alt"
+  test_data_300M[which(test_data_300M$abratio > 0.2 & test_data_300M$abratio < 0.8), "Y"] <- "alt_ref"
+  test_data_300M[which(test_data_300M$abratio >= 0.8),"Y"] <- "ref_ref"
 
   # Prepare for prediction
   x_test <- as.matrix(test_data_300M[, "abratio", drop = FALSE])
